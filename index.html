@@ -14,6 +14,7 @@
       --card-bg: #fff6f8;
       --border-pink: #e59ab0;
       --text-main: #6d3b4c;
+      --ink: #5f3444;
       --btn-grad-1: #f4a4b8;
       --btn-grad-2: #e27f9b;
       --btn-shadow: #c86783;
@@ -51,23 +52,24 @@
 
     .bow {
       position: fixed;
-      width: clamp(60px, 18vw, 105px);
+      width: clamp(64px, 17vw, 108px);
       height: auto;
       pointer-events: none;
-      opacity: 0.85;
+      opacity: 0.9;
       z-index: 0;
+      filter: drop-shadow(0 3px 6px rgba(109, 59, 76, 0.12));
     }
-    .bow.top-left { top: 10px; left: 10px; transform: rotate(-18deg); }
-    .bow.top-right { top: 10px; right: 10px; transform: rotate(18deg) scaleX(-1); }
-    .bow.bottom-left { bottom: 10px; left: 10px; transform: rotate(16deg); }
-    .bow.bottom-right { bottom: 10px; right: 10px; transform: rotate(-16deg) scaleX(-1); }
+    .bow.top-left { top: 10px; left: 10px; transform: rotate(-16deg); }
+    .bow.top-right { top: 10px; right: 10px; transform: rotate(16deg) scaleX(-1); }
+    .bow.bottom-left { bottom: 10px; left: 10px; transform: rotate(15deg); }
+    .bow.bottom-right { bottom: 10px; right: 10px; transform: rotate(-15deg) scaleX(-1); }
 
     .frame {
       position: relative;
       z-index: 2;
       width: 100%;
       max-width: 560px;
-      min-height: 390px;
+      min-height: 410px;
       background: var(--card-bg);
       border: 4px solid var(--border-pink);
       border-radius: 26px;
@@ -85,7 +87,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       width: 100%;
     }
 
@@ -100,9 +102,14 @@
     }
 
     .character-svg {
-      width: clamp(120px, 35vw, 145px);
+      width: clamp(138px, 38vw, 175px);
       height: auto;
       pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(109, 59, 76, 0.1));
+    }
+
+    .character-svg.couple {
+      width: clamp(190px, 54vw, 245px);
     }
 
     h1 {
@@ -163,7 +170,7 @@
       -webkit-overflow-scrolling: touch;
       -webkit-user-select: text;
       user-select: text;
-      padding: 8px 12px;
+      padding: 10px 14px;
       text-align: left;
       font-size: clamp(0.98rem, 3.8vw, 1.12rem);
       line-height: 1.65;
@@ -173,36 +180,58 @@
   </style>
 </head>
 <body>
-  <svg class="bow top-left" viewBox="0 0 120 80">
-    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  <!-- Moños decorativos estilo Sanrio -->
+  <svg class="bow top-left" viewBox="0 0 140 90">
+    <path d="M56 46 C26 14, 6 24, 14 48 C6 72, 28 76, 56 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 46 C114 14, 134 24, 126 48 C134 72, 112 76, 84 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M44 58 L26 84 L48 76 Z" fill="#f36297" stroke="#5f3444" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M96 58 L114 84 L92 76 Z" fill="#f36297" stroke="#5f3444" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="55" y="31" width="30" height="30" rx="11" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
   </svg>
-  <svg class="bow top-right" viewBox="0 0 120 80">
-    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  <svg class="bow top-right" viewBox="0 0 140 90">
+    <path d="M56 46 C26 14, 6 24, 14 48 C6 72, 28 76, 56 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 46 C114 14, 134 24, 126 48 C134 72, 112 76, 84 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="55" y="31" width="30" height="30" rx="11" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
   </svg>
-  <svg class="bow bottom-left" viewBox="0 0 120 80">
-    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  <svg class="bow bottom-left" viewBox="0 0 140 90">
+    <path d="M56 46 C26 14, 6 24, 14 48 C6 72, 28 76, 56 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 46 C114 14, 134 24, 126 48 C134 72, 112 76, 84 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="55" y="31" width="30" height="30" rx="11" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
   </svg>
-  <svg class="bow bottom-right" viewBox="0 0 120 80">
-    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
-    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  <svg class="bow bottom-right" viewBox="0 0 140 90">
+    <path d="M56 46 C26 14, 6 24, 14 48 C6 72, 28 76, 56 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84 46 C114 14, 134 24, 126 48 C134 72, 112 76, 84 46 Z" fill="#ff78a8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="55" y="31" width="30" height="30" rx="11" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
   </svg>
 
   <main class="frame">
+    <!-- Pantalla 1: Intro -->
     <section id="s-intro" class="screen active">
-      <svg class="character-svg" viewBox="0 0 160 160">
-        <ellipse cx="80" cy="92" rx="56" ry="42" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
-        <circle cx="58" cy="92" r="5" fill="#6d3b4c"/>
-        <circle cx="102" cy="92" r="5" fill="#6d3b4c"/>
-        <ellipse cx="80" cy="98" rx="7" ry="5" fill="#f497b0"/>
-        <path d="M114 48 C100 32, 86 48, 102 62 C114 70, 128 60, 114 48 Z" fill="#f497b0" stroke="#6d3b4c" stroke-width="3"/>
-        <rect x="52" y="128" width="56" height="22" rx="10" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
+      <svg class="character-svg" viewBox="0 0 200 185">
+        <!-- Cuerpo / vestido -->
+        <path d="M62 134 Q100 124 138 134 L148 172 Q100 179 52 172 Z" fill="#fff" stroke="#5f3444" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M74 136 L100 156 L126 136" fill="none" stroke="#ff78a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="100" cy="158" r="6" fill="#ff78a8"/>
+        <!-- Cabeza característica Kitty -->
+        <path d="M36 96 C36 58, 62 45, 100 45 C138 45, 164 58, 164 96 C164 128, 136 144, 100 144 C64 144, 36 128, 36 96 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5"/>
+        <!-- Orejas -->
+        <path d="M46 66 L36 30 L72 48 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M154 66 L164 30 L128 48 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Moño icónico en oreja derecha -->
+        <path d="M132 52 C148 26, 178 32, 166 56 C178 76, 148 80, 132 58 Z" fill="#ff6b9d" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M126 55 C110 35, 92 48, 106 66 C114 74, 124 68, 126 55 Z" fill="#ff6b9d" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <rect x="118" y="46" width="18" height="20" rx="7" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
+        <!-- Ojos y nariz -->
+        <ellipse cx="70" cy="100" rx="6.5" ry="9" fill="#5f3444"/>
+        <ellipse cx="130" cy="100" rx="6.5" ry="9" fill="#5f3444"/>
+        <ellipse cx="100" cy="109" rx="9" ry="6" fill="#f7c85c" stroke="#5f3444" stroke-width="3.5"/>
+        <!-- Bigotes -->
+        <line x1="16" y1="88" x2="46" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="14" y1="104" x2="44" y2="105" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="20" y1="120" x2="48" y2="115" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="184" y1="88" x2="154" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="186" y1="104" x2="156" y2="105" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="180" y1="120" x2="152" y2="115" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
       <h1>Hey!</h1>
       <p class="subtitle">Hice algo para ti<br>¿Quieres verlo?</p>
@@ -212,19 +241,30 @@
       </div>
     </section>
 
+    <!-- Pantalla 2: Como te atreves -->
     <section id="s-dare" class="screen">
-      <svg class="character-svg" viewBox="0 0 160 160">
-        <ellipse cx="80" cy="88" rx="56" ry="42" fill="#cfe9ff" stroke="#5b6d82" stroke-width="4"/>
-        <circle cx="58" cy="88" r="5" fill="#3e4c5e"/>
-        <circle cx="102" cy="88" r="5" fill="#3e4c5e"/>
-        <path d="M55 96 Q52 122 60 128 Q66 120 62 96 Z" fill="#7bc4ff"/>
-        <path d="M105 96 Q108 122 100 128 Q94 120 98 96 Z" fill="#7bc4ff"/>
-        <path d="M114 46 C100 30, 86 46, 102 60 C114 68, 128 58, 114 46 Z" fill="#f497b0" stroke="#5b6d82" stroke-width="3"/>
+      <svg class="character-svg" viewBox="0 0 200 185">
+        <path d="M36 96 C36 58, 62 45, 100 45 C138 45, 164 58, 164 96 C164 128, 136 144, 100 144 C64 144, 36 128, 36 96 Z" fill="#d9eeff" stroke="#5f3444" stroke-width="5.5"/>
+        <path d="M46 66 L36 30 L72 48 Z" fill="#d9eeff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M154 66 L164 30 L128 48 Z" fill="#d9eeff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M132 52 C148 26, 178 32, 166 56 C178 76, 148 80, 132 58 Z" fill="#ff6b9d" stroke="#5f3444" stroke-width="4.5"/>
+        <rect x="118" y="46" width="18" height="20" rx="7" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
+        <!-- Cejas dramáticas + lágrimas -->
+        <path d="M56 84 L82 94" stroke="#5f3444" stroke-width="5" stroke-linecap="round"/>
+        <path d="M144 84 L118 94" stroke="#5f3444" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="70" cy="102" rx="6" ry="8.5" fill="#5f3444"/>
+        <ellipse cx="130" cy="102" rx="6" ry="8.5" fill="#5f3444"/>
+        <path d="M66 112 Q60 142 70 156 Q80 142 74 112 Z" fill="#7bc6ff" stroke="#5f3444" stroke-width="3"/>
+        <path d="M134 112 Q140 142 130 156 Q120 142 126 112 Z" fill="#7bc6ff" stroke="#5f3444" stroke-width="3"/>
+        <ellipse cx="100" cy="112" rx="8" ry="5.5" fill="#f7c85c" stroke="#5f3444" stroke-width="3.5"/>
+        <line x1="16" y1="88" x2="46" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="184" y1="88" x2="154" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
       <h1>COMO TE ATREVES!</h1>
       <button type="button" class="btn" data-target="s-intro">Volver</button>
     </section>
 
+    <!-- Pantalla 3: Pregunta -->
     <section id="s-question" class="screen">
       <p class="script-title">¿Quieres ser mi<br>Novia?</p>
       <div class="buttons">
@@ -233,32 +273,56 @@
       </div>
     </section>
 
+    <!-- Pantalla 4: No -->
     <section id="s-no" class="screen">
-      <svg class="character-svg" viewBox="0 0 160 160">
-        <ellipse cx="80" cy="88" rx="56" ry="42" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
-        <path d="M48 78 L68 88 M112 78 L92 88" stroke="#6d3b4c" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="60" cy="92" r="4" fill="#6d3b4c"/>
-        <circle cx="100" cy="92" r="4" fill="#6d3b4c"/>
-        <path d="M98 106 Q116 126 106 144 L86 128 Z" fill="#f7d36b" stroke="#6d3b4c" stroke-width="3"/>
-        <path d="M114 46 C100 30, 86 46, 102 60 C114 68, 128 58, 114 46 Z" fill="#f497b0" stroke="#6d3b4c" stroke-width="3"/>
+      <svg class="character-svg" viewBox="0 0 200 185">
+        <path d="M36 96 C36 58, 62 45, 100 45 C138 45, 164 58, 164 96 C164 128, 136 144, 100 144 C64 144, 36 128, 36 96 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5"/>
+        <path d="M46 66 L36 30 L72 48 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M154 66 L164 30 L128 48 Z" fill="#fff" stroke="#5f3444" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M132 52 C148 26, 178 32, 166 56 C178 76, 148 80, 132 58 Z" fill="#ff6b9d" stroke="#5f3444" stroke-width="4.5"/>
+        <rect x="118" y="46" width="18" height="20" rx="7" fill="#ff92b8" stroke="#5f3444" stroke-width="4.5"/>
+        <!-- Ojos en X -->
+        <path d="M61 92 L79 108 M79 92 L61 108" stroke="#5f3444" stroke-width="5" stroke-linecap="round"/>
+        <path d="M121 92 L139 108 M139 92 L121 108" stroke="#5f3444" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="112" rx="8" ry="5.5" fill="#f7c85c" stroke="#5f3444" stroke-width="3.5"/>
+        <!-- Gotita de sudor -->
+        <path d="M154 114 Q168 134 156 150 Q142 134 154 114 Z" fill="#89d0ff" stroke="#5f3444" stroke-width="3.5"/>
+        <line x1="16" y1="88" x2="46" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="184" y1="88" x2="154" y2="94" stroke="#5f3444" stroke-width="4.5" stroke-linecap="round"/>
       </svg>
       <p class="subtitle">Acabas de decir que NO?</p>
       <button type="button" class="btn" data-target="s-question">Volver</button>
     </section>
 
+    <!-- Pantalla 5: Sí (Pareja Kitty + Dear Daniel) -->
     <section id="s-yes" class="screen">
-      <svg class="character-svg" viewBox="0 0 160 160">
-        <ellipse cx="56" cy="92" rx="34" ry="26" fill="#fff" stroke="#6d3b4c" stroke-width="3.5"/>
-        <rect x="40" y="114" width="32" height="26" rx="8" fill="#8fd3ff" stroke="#6d3b4c" stroke-width="3.5"/>
-        <ellipse cx="108" cy="94" rx="32" ry="25" fill="#fff" stroke="#6d3b4c" stroke-width="3.5"/>
-        <rect x="92" y="116" width="32" height="24" rx="8" fill="#ffb6cc" stroke="#6d3b4c" stroke-width="3.5"/>
-        <path d="M76 62 C70 50, 56 58, 80 78 C104 58, 90 50, 84 62 Z" fill="#ff6b9d"/>
+      <svg class="character-svg couple" viewBox="0 0 260 175">
+        <!-- Corazón central -->
+        <path d="M130 48 C118 22, 86 30, 130 74 C174 30, 142 22, 130 48 Z" fill="#ff5c93" stroke="#5f3444" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Dear Daniel (izquierda) -->
+        <path d="M42 132 L98 132 L106 166 L34 166 Z" fill="#7fc8f8" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M26 100 C26 70, 46 60, 72 60 C98 60, 118 70, 118 100 C118 124, 98 136, 72 136 C46 136, 26 124, 26 100 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5"/>
+        <path d="M34 76 L26 48 L54 62 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M110 76 L118 48 L90 62 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <circle cx="54" cy="102" r="5" fill="#5f3444"/>
+        <circle cx="90" cy="102" r="5" fill="#5f3444"/>
+        <ellipse cx="72" cy="108" rx="6" ry="4" fill="#f7c85c" stroke="#5f3444" stroke-width="3"/>
+        <!-- Hello Kitty (derecha) -->
+        <path d="M162 132 L218 132 L226 166 L154 166 Z" fill="#ff9ebb" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M142 100 C142 70, 162 60, 188 60 C214 60, 234 70, 234 100 C234 124, 214 136, 188 136 C162 136, 142 124, 142 100 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5"/>
+        <path d="M150 76 L142 48 L170 62 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M226 76 L234 48 L206 62 Z" fill="#fff" stroke="#5f3444" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M208 66 C220 48, 240 54, 232 70 C240 84, 218 86, 208 72 Z" fill="#ff6b9d" stroke="#5f3444" stroke-width="4"/>
+        <circle cx="170" cy="102" r="5" fill="#5f3444"/>
+        <circle cx="206" cy="102" r="5" fill="#5f3444"/>
+        <ellipse cx="188" cy="108" rx="6" ry="4" fill="#f7c85c" stroke="#5f3444" stroke-width="3"/>
       </svg>
       <h1>Salud por nuestro AMOR!</h1>
       <p class="subtitle">Espera! Hay más &lt;3</p>
       <button type="button" class="btn" data-target="s-letter">Abrir carta</button>
     </section>
 
+    <!-- Pantalla 6: Carta -->
     <section id="s-letter" class="screen">
       <div class="letter-box">Quiero confesarte lo que quiero contigo.
 
