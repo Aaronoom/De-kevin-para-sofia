@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Para ti ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #f6c6d3;
+      --card-bg: #fff6f8;
+      --border-pink: #e59ab0;
+      --text-main: #6d3b4c;
+      --btn-grad-1: #f4a4b8;
+      --btn-grad-2: #e27f9b;
+      --btn-shadow: #c86783;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      background-color: var(--bg-pink);
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bow {
+      position: fixed;
+      width: clamp(60px, 18vw, 105px);
+      height: auto;
+      pointer-events: none;
+      opacity: 0.85;
+      z-index: 0;
+    }
+    .bow.top-left { top: 10px; left: 10px; transform: rotate(-18deg); }
+    .bow.top-right { top: 10px; right: 10px; transform: rotate(18deg) scaleX(-1); }
+    .bow.bottom-left { bottom: 10px; left: 10px; transform: rotate(16deg); }
+    .bow.bottom-right { bottom: 10px; right: 10px; transform: rotate(-16deg) scaleX(-1); }
+
+    .frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      min-height: 390px;
+      background: var(--card-bg);
+      border: 4px solid var(--border-pink);
+      border-radius: 26px;
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(145, 65, 92, 0.16);
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .character-svg {
+      width: clamp(120px, 35vw, 145px);
+      height: auto;
+      pointer-events: none;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .script-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 8vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    p.subtitle {
+      font-size: clamp(1.05rem, 4.2vw, 1.35rem);
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+      position: relative;
+      z-index: 5;
+    }
+
+    button.btn {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      min-width: 120px;
+      font-family: 'Quicksand', -apple-system, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(180deg, var(--btn-grad-1), var(--btn-grad-2));
+      box-shadow: 0 5px 0 var(--btn-shadow);
+      touch-action: manipulation;
+    }
+
+    button.btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--btn-shadow);
+    }
+
+    .letter-box {
+      max-height: 55vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      -webkit-user-select: text;
+      user-select: text;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: clamp(0.98rem, 3.8vw, 1.12rem);
+      line-height: 1.65;
+      white-space: pre-line;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <svg class="bow top-left" viewBox="0 0 120 80">
+    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  </svg>
+  <svg class="bow top-right" viewBox="0 0 120 80">
+    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  </svg>
+  <svg class="bow bottom-left" viewBox="0 0 120 80">
+    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  </svg>
+  <svg class="bow bottom-right" viewBox="0 0 120 80">
+    <path d="M60 40 C35 10, 5 15, 10 42 C5 68, 35 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <path d="M60 40 C85 10, 115 15, 110 42 C115 68, 85 70, 60 40 Z" fill="#f3a6bc" stroke="#d97d98" stroke-width="4"/>
+    <circle cx="60" cy="40" r="13" fill="#eb8aa7" stroke="#d97d98" stroke-width="4"/>
+  </svg>
+
+  <main class="frame">
+    <section id="s-intro" class="screen active">
+      <svg class="character-svg" viewBox="0 0 160 160">
+        <ellipse cx="80" cy="92" rx="56" ry="42" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
+        <circle cx="58" cy="92" r="5" fill="#6d3b4c"/>
+        <circle cx="102" cy="92" r="5" fill="#6d3b4c"/>
+        <ellipse cx="80" cy="98" rx="7" ry="5" fill="#f497b0"/>
+        <path d="M114 48 C100 32, 86 48, 102 62 C114 70, 128 60, 114 48 Z" fill="#f497b0" stroke="#6d3b4c" stroke-width="3"/>
+        <rect x="52" y="128" width="56" height="22" rx="10" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
+      </svg>
+      <h1>Hey!</h1>
+      <p class="subtitle">Hice algo para ti<br>¿Quieres verlo?</p>
+      <div class="buttons">
+        <button type="button" class="btn" data-target="s-question">Sí</button>
+        <button type="button" class="btn" data-target="s-dare">No</button>
+      </div>
+    </section>
+
+    <section id="s-dare" class="screen">
+      <svg class="character-svg" viewBox="0 0 160 160">
+        <ellipse cx="80" cy="88" rx="56" ry="42" fill="#cfe9ff" stroke="#5b6d82" stroke-width="4"/>
+        <circle cx="58" cy="88" r="5" fill="#3e4c5e"/>
+        <circle cx="102" cy="88" r="5" fill="#3e4c5e"/>
+        <path d="M55 96 Q52 122 60 128 Q66 120 62 96 Z" fill="#7bc4ff"/>
+        <path d="M105 96 Q108 122 100 128 Q94 120 98 96 Z" fill="#7bc4ff"/>
+        <path d="M114 46 C100 30, 86 46, 102 60 C114 68, 128 58, 114 46 Z" fill="#f497b0" stroke="#5b6d82" stroke-width="3"/>
+      </svg>
+      <h1>COMO TE ATREVES!</h1>
+      <button type="button" class="btn" data-target="s-intro">Volver</button>
+    </section>
+
+    <section id="s-question" class="screen">
+      <p class="script-title">¿Quieres ser mi<br>Novia?</p>
+      <div class="buttons">
+        <button type="button" class="btn" data-target="s-yes">Sí</button>
+        <button type="button" class="btn" data-target="s-no">No</button>
+      </div>
+    </section>
+
+    <section id="s-no" class="screen">
+      <svg class="character-svg" viewBox="0 0 160 160">
+        <ellipse cx="80" cy="88" rx="56" ry="42" fill="#fff" stroke="#6d3b4c" stroke-width="4"/>
+        <path d="M48 78 L68 88 M112 78 L92 88" stroke="#6d3b4c" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="92" r="4" fill="#6d3b4c"/>
+        <circle cx="100" cy="92" r="4" fill="#6d3b4c"/>
+        <path d="M98 106 Q116 126 106 144 L86 128 Z" fill="#f7d36b" stroke="#6d3b4c" stroke-width="3"/>
+        <path d="M114 46 C100 30, 86 46, 102 60 C114 68, 128 58, 114 46 Z" fill="#f497b0" stroke="#6d3b4c" stroke-width="3"/>
+      </svg>
+      <p class="subtitle">Acabas de decir que NO?</p>
+      <button type="button" class="btn" data-target="s-question">Volver</button>
+    </section>
+
+    <section id="s-yes" class="screen">
+      <svg class="character-svg" viewBox="0 0 160 160">
+        <ellipse cx="56" cy="92" rx="34" ry="26" fill="#fff" stroke="#6d3b4c" stroke-width="3.5"/>
+        <rect x="40" y="114" width="32" height="26" rx="8" fill="#8fd3ff" stroke="#6d3b4c" stroke-width="3.5"/>
+        <ellipse cx="108" cy="94" rx="32" ry="25" fill="#fff" stroke="#6d3b4c" stroke-width="3.5"/>
+        <rect x="92" y="116" width="32" height="24" rx="8" fill="#ffb6cc" stroke="#6d3b4c" stroke-width="3.5"/>
+        <path d="M76 62 C70 50, 56 58, 80 78 C104 58, 90 50, 84 62 Z" fill="#ff6b9d"/>
+      </svg>
+      <h1>Salud por nuestro AMOR!</h1>
+      <p class="subtitle">Espera! Hay más &lt;3</p>
+      <button type="button" class="btn" data-target="s-letter">Abrir carta</button>
+    </section>
+
+    <section id="s-letter" class="screen">
+      <div class="letter-box">Quiero confesarte lo que quiero contigo.
+
+No quiero una historia perfecta; quiero una historia real, de esas que tienen días buenos y días difíciles, risas que se quedan en la memoria y abrazos que dicen más que cualquier palabra.
+
+Quiero seguir conociéndote, seguir creciendo a tu lado y mirar atrás algún día sabiendo que valió la pena elegirnos, porque mi corazón ya te escogió a ti.
+
+Entre más pasa el tiempo, más me sigues gustando y más me enamoro de ti; ya hasta mi corazón me dice con sus latidos que eres el amor de mi vida.
+
+Por eso no creo que pueda vivir sin ti, ni tampoco creo que pueda sentir algo de alegría en mi alma. Por eso ya eres el motivo de mi alegría y el amor de mi vida.
+
+Tú eres mi camino y siempre vas a ser mi camino.
+Te quiero 3 millones.</div>
+      <button type="button" class="btn" data-target="s-intro">Volver al inicio</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      function goTo(id) {
+        var screens = document.querySelectorAll('.screen');
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.remove('active');
+        }
+        var target = document.getElementById(id);
+        if (target) {
+          target.classList.add('active');
+        }
+      }
+
+      var buttons = document.querySelectorAll('button[data-target]');
+      for (var j = 0; j < buttons.length; j++) {
+        (function (btn) {
+          var targetId = btn.getAttribute('data-target');
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            goTo(targetId);
+          });
+        })(buttons[j]);
+      }
+    })();
+  </script>
+</body>
+</html>
